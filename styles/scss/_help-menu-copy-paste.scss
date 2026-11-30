@@ -2,13 +2,13 @@
   display: flex;
   justify-content: flex-end; 
   margin-bottom: 14px;
-  font-size: $font-size-small;
   &[hidden] {
     display: none;
   }
 }
 .h5peditor-copypaste-wrap {
-  float: right;
+  display: flex;
+  justify-content: flex-end;
 }
 .h5peditor-help {
   float: right;
@@ -25,6 +25,7 @@
   border: 1px solid #d0d0d1;
   border-radius: 0.25em;
   background: #fff;
+  font-size: $font-size-small;
   list-style: none;
 
   &[hidden] {
@@ -73,7 +74,7 @@
   border-radius: 0.25em;
   cursor: pointer;
   background: #f2faff;
-  font-size: inherit;
+  font-size: $font-size-small;
   line-height: 0.8em;
 
   &:hover {
