@@ -42,9 +42,12 @@
     color: #0C0D0D;
     text-decoration: none;
     line-height: 0.8em;
-
+    
     &:focus {
-      background: #f5faff;
+     background: #f5faff;
+    }
+    
+    &:focus-visible {
       outline: 2px solid #53a0ff;
       outline-offset: -2px;
     }
@@ -59,9 +62,6 @@
     }
   }
 
-  &.is-pointer-focus [role="menuitem"]:focus {
-    outline: none;
-  }
 }
 .h5peditor-help-button,
 .h5peditor-paste-button,
