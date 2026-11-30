@@ -2,6 +2,7 @@
   display: flex;
   justify-content: flex-end; 
   margin-bottom: 14px;
+  font-size: $font-size-small;
   &[hidden] {
     display: none;
   }
@@ -12,7 +13,6 @@
 .h5peditor-help {
   float: right;
   position: relative;
-  font-size: $font-size-small;
 }
 .h5peditor-help-menu {
   position: absolute;
@@ -53,12 +53,10 @@
     }
 
     &::after {
-      content: '';
+      font-family: $icon-font-family;
+      font-size: 1.5em;
+      content: '\e943';
       float: right;
-      width: 1.1em;
-      height: 1.1em;
-      margin-left: 0.75em;
-      background: url('../../images/external-link.svg') center / contain no-repeat;
     }
   }
 
@@ -75,6 +73,7 @@
   border-radius: 0.25em;
   cursor: pointer;
   background: #f2faff;
+  font-size: inherit;
   line-height: 0.8em;
 
   &:hover {
@@ -131,7 +130,7 @@
   border: solid 1px #9fc8f4;
   padding: 0.5em 0.75em;
   background: transparent;
-  line-height: 1;
+  line-height: 0.8;
   margin-top: 0.5em;
   margin-right: 0.675em;
 
