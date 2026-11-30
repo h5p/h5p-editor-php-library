@@ -124,6 +124,9 @@
 .h5peditor-paste-button.disabled::before {
   content: "\e911";
 }
+.h5p-hub .h5peditor-copypaste-wrap {
+  float: right;
+}
 .h5p-hub .h5peditor-paste-button {
   font-family: $font-family;
   color: #fff;
