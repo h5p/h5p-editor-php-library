@@ -11,7 +11,6 @@
   justify-content: flex-end;
 }
 .h5peditor-help {
-  float: right;
   position: relative;
 }
 .h5peditor-help-menu {
@@ -38,7 +37,7 @@
   }
 
   [role="menuitem"] {
-    display: block;
+    display: flex;
     padding: 0.6em 0.8em;
     color: #0C0D0D;
     text-decoration: none;
@@ -57,7 +56,7 @@
       font-family: $icon-font-family;
       font-size: 1.5em;
       content: '\e943';
-      float: right;
+      margin-left: auto;
     }
   }
 
