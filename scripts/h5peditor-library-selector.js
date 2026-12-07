@@ -214,7 +214,7 @@ ns.LibrarySelector.prototype.pasteContent = function () {
   var clipboard = H5P.getClipboard();
 
   ns.confirmReplace(self.getCurrentLibrary(), self.$parent.offset().top, function () {
-    self.selector.resetSelection(clipboard.generic.library, clipboard.generic.params, clipboard.generic.metadata, false);
+    self.selector.resetSelection(clipboard.generic.library, clipboard.generic.params, ns.validateMetadata(clipboard.generic.metadata), false);
     self.setLibrary();
   });
 };
@@ -268,6 +268,7 @@ ns.LibrarySelector.prototype.loadSemantics = function (library, params, metadata
       if (!metadata) {
         metadata = overrideParams.metadata;
       }
+      metadata = ns.validateMetadata(metadata);
       const defaultLanguage = metadata && metadata.defaultLanguage
         ? metadata.defaultLanguage
         : null;
