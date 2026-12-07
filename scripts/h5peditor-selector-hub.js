@@ -78,7 +78,7 @@ ns.SelectorHub = function (libraries, selectedLibrary, changeLibraryDialog) {
       })[0];
     self.currentLibrary = self.createContentTypeId(uploadedVersion);
     self.currentParams = event.content;
-    self.currentMetadata = {
+    self.currentMetadata = ns.validateMetadata({
       title: event.h5p.title,
       authors: event.h5p.authors,
       license: event.h5p.license,
@@ -90,7 +90,7 @@ ns.SelectorHub = function (libraries, selectedLibrary, changeLibraryDialog) {
       changes: event.h5p.changes,
       authorComments: event.h5p.authorComments,
       defaultLanguage: event.h5p.defaultLanguage
-    };
+    });
 
     /**
      * Change library immediately or show confirmation dialog
@@ -126,7 +126,7 @@ ns.SelectorHub = function (libraries, selectedLibrary, changeLibraryDialog) {
           result = JSON.parse(request.responseText);
           self.currentLibrary = result.data.library;
           self.currentParams = result.data.params;
-          self.currentMetadata = result.data.metadata;
+          self.currentMetadata = ns.validateMetadata(result.data.metadata);
           markAllFilesAsTemporary(libraryString);
         }
         catch (err) {
@@ -287,7 +287,7 @@ ns.SelectorHub = function (libraries, selectedLibrary, changeLibraryDialog) {
         else {
           const content = JSON.parse(result);
           self.currentParams = content.params;
-          self.currentMetadata = content.metadata;
+          self.currentMetadata = ns.validateMetadata(content.metadata);
           self.currentLibrary = self.createContentTypeId(upgradeLibrary, true);
           filterParameters(upgradeLibrary);
         }
@@ -328,7 +328,7 @@ ns.SelectorHub.prototype.constructor = ns.SelectorHub;
 ns.SelectorHub.prototype.resetSelection = function (library, params, metadata, expanded) {
   this.currentLibrary = library;
   this.currentParams = params;
-  this.currentMetadata = metadata;
+  this.currentMetadata = ns.validateMetadata(metadata);
 
   var contentType = this.getContentType(library.split(' ')[0]);
   this.client.setPanelTitle(contentType.title || contentType.machineName, expanded);

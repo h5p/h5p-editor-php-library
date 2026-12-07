@@ -131,7 +131,7 @@ H5PEditor.metadataAuthorWidget = function (semantics, params, $wrapper, parent) 
         html: H5PEditor.htmlspecialchars(author.name),
         append: $('<span>', {
           'class': 'h5p-metadata-role',
-          html: author.role
+          text: author.role
         })
       });
 

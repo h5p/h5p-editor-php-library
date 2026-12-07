@@ -2,6 +2,63 @@
 window.ns = window.H5PEditor = window.H5PEditor || {};
 
 /**
+ * Validate metadata fields used by the editor shell.
+ *
+ * @param {*} value Untrusted metadata.
+ * @returns {Object} Validated metadata.
+ */
+ns.validateMetadata = function (value) {
+  const validate = function (value, field) {
+    if (field.type === 'group') {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) {
+        return undefined;
+      }
+      const result = {};
+      field.fields.forEach(function (child) {
+        if (Object.prototype.hasOwnProperty.call(value, child.name)) {
+          const checked = validate(value[child.name], child);
+          if (checked !== undefined) {
+            result[child.name] = checked;
+          }
+        }
+      });
+      return result;
+    }
+    if (field.type === 'list') {
+      return Array.isArray(value) ? value.map(function (item) {
+        return validate(item, field.field);
+      }).filter(function (item) { return item !== undefined; }) : undefined;
+    }
+    if (field.type === 'number') {
+      return (typeof value === 'number' && Number.isFinite(value)) ||
+        (typeof value === 'string' && /^-?\d+$/.test(value)) ? value : undefined;
+    }
+    if (field.type === 'select') {
+      const hasOption = function (options) {
+        return Array.isArray(options) && options.some(function (option) {
+          return option.type === 'optgroup'
+            ? hasOption(option.options)
+            : option.value === value;
+        });
+      };
+      return typeof value === 'string' && hasOption(field.options) ? value : undefined;
+    }
+    if (field.type === 'text') {
+      if (typeof value !== 'string') {
+        return undefined;
+      }
+      if (field.name === 'defaultLanguage' && !/^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/.test(value)) {
+        return undefined;
+      }
+      return value;
+    }
+    return undefined;
+  };
+
+  return validate(value, {type: 'group', fields: ns.metadataSemantics || []}) || {};
+};
+
+/**
  * Construct the editor.
  *
  * @class H5PEditor.Editor
@@ -40,17 +97,13 @@ ns.Editor = function (library, defaultParams, replace, iframeLoaded) {
     'allowfullscreen': 'allowfullscreen',
     'allow': "fullscreen"
   });
-  const metadata = parsedParams.metadata;
-  let title = ''
-  if (metadata) {
-    if (metadata.a11yTitle) {
-      title = metadata.a11yTitle;
-    }
-    else if (metadata.title) {
-      title = metadata.title;
-    }
+  // Treat metadata from editor parameters as untrusted before using any fields.
+  const metadata = ns.validateMetadata(parsedParams && parsedParams.metadata);
+  if (parsedParams && typeof parsedParams === 'object' && !Array.isArray(parsedParams)) {
+    parsedParams.metadata = metadata;
+    defaultParams = JSON.stringify(parsedParams);
   }
-  $iframe.attr('title', title);
+  $iframe.attr('title', metadata.a11yTitle || metadata.title || '');
 
 
   // The DOM element is often used directly
@@ -65,8 +118,7 @@ ns.Editor = function (library, defaultParams, replace, iframeLoaded) {
     if (!iframe.contentDocument) {
       return; // Not possible, iframe 'load' hasn't been triggered yet
     }
-    const language = metadata && metadata.defaultLanguage
-      ? metadata.defaultLanguage : ns.contentLanguage;
+    const language = metadata.defaultLanguage || ns.contentLanguage;
     iframe.contentDocument.open();
     iframe.contentDocument.write(
       '<!doctype html><html lang="' + language + '">' +
@@ -159,6 +211,8 @@ ns.Editor = function (library, defaultParams, replace, iframeLoaded) {
       }, 0);
       return;
     }
+
+    this.contentWindow.H5PEditor.validateMetadata = ns.validateMetadata;
 
     // Trigger loaded callback. Could this have been an event?
     if (iframeLoaded) {
