@@ -65,14 +65,37 @@ ns.Editor = function (library, defaultParams, replace, iframeLoaded) {
     if (!iframe.contentDocument) {
       return; // Not possible, iframe 'load' hasn't been triggered yet
     }
+
+    /**
+     * @param {H5PScriptEntry[] | undefined} scripts
+     * @returns {string[]}
+     */
+    const createScriptTags = (scripts) => {
+      if (!Array.isArray(scripts)) {
+        return [];
+      }
+
+      return scripts.flatMap((entry) => {
+        const src = typeof entry === 'string' ? entry : entry?.src;
+        if (typeof src !== 'string' || !src) {
+          return [];
+        }
+
+        const attr = entry?.type === 'module' ? ' type="module"' : ' defer';
+        return [`<script src="${src}"${attr}></script>`];
+      });
+    };
+
     const language = metadata && metadata.defaultLanguage
       ? metadata.defaultLanguage : ns.contentLanguage;
+
+    // TODO: Consolidate with h5p.js?
     iframe.contentDocument.open();
     iframe.contentDocument.write(
       '<!doctype html><html lang="' + language + '">' +
       '<head>' +
       ns.wrap('<link rel="stylesheet" href="', ns.assets.css, '">') +
-      ns.wrap('<script src="', ns.assets.js, '"></script>') +
+      createScriptTags(ns.assets.js).join('') +
       '</head><body>' +
       '<div class="h5p-editor h5peditor">' + ns.t('core', 'loading') + '</div>' +
       '</body></html>');

@@ -72,10 +72,15 @@ ns.renderableCommonFields = {};
   /**
    * Help load JavaScripts, prevents double loading.
    *
-   * @param {string} src
+   * @param {H5PScriptEntry|string} entry
    * @param {Function} done Callback
    */
-  ns.loadJs = (src, done) => {
+  ns.loadJs = (entry, done) => {
+    const src = typeof entry === 'string' ? entry : entry?.src;
+    if (typeof src !== 'string' || !src) {
+      return; // Unable to load
+    }
+
     if (H5P.jsLoaded(src)) {
       // Already loaded
       done(); 
@@ -92,9 +97,8 @@ ns.renderableCommonFields = {};
 
     // Load using script tag
     var script = document.createElement('script');
-    script.type = 'text/javascript';
-    script.charset = 'UTF-8';
     script.async = false;
+    script.type = entry?.type === 'module' ? 'module' : 'text/javascript';
     script.onload = function () {
       H5PIntegration.loadedJs.push(src);
       loading[src].forEach(cb => cb());
@@ -160,7 +164,7 @@ ns.libraryRequested = function (libraryName, callback) {
             }
 
             var isFinishedLoading = libraryData.javascript.reduce(function (hasLoaded, jsPath) {
-              return hasLoaded && H5P.jsLoaded(jsPath);
+              return hasLoaded && H5P.jsLoaded(typeof jsPath === 'string' ? jsPath : jsPath?.src);
             }, true);
 
             if (isFinishedLoading) {

@@ -442,7 +442,8 @@ class H5peditor {
           if (!isset($this->h5p->h5pD)) {
             $path .= $script->version;
           }
-          $libraryData->javascript[] = $path;
+          //$libraryData->javascript[] = $path;
+          $libraryData->javascript[] = !empty($script->type) && $script->type === 'module' ? ['src' => $path . 'esm', 'type' => $script->type] : $path;
         }
       }
     }
