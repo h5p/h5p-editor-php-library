@@ -369,6 +369,30 @@ ns.Editor.prototype.getContent = function (submit, error) {
     return;
   }
 
+  // Only the latest attempt may submit, e.g. if save button is clicked repeatedly
+  const attempt = this.submitAttempt = (this.submitAttempt || 0) + 1;
+
+  /**
+   * Let duplicate files share one reference, then submit.
+   *
+   * @param {string} params Parameters as JSON
+   */
+  const finalize = (params) => {
+    const done = (result) => {
+      if (attempt === this.submitAttempt) {
+        content.params = result;
+        submit(content);
+      }
+    };
+
+    if (iframeEditor.FileDeduplicator) {
+      iframeEditor.FileDeduplicator.process(params, done);
+    }
+    else {
+      done(params); // Script not loaded by the integration
+    }
+  };
+
   library = new iframeEditor.ContentType(content.library);
   const upgradeLibrary = iframeEditor.ContentType.getPossibleUpgrade(library, this.selector.libraries.libraries !== undefined ? this.selector.libraries.libraries : this.selector.libraries);
   if (upgradeLibrary) {
@@ -381,15 +405,13 @@ ns.Editor.prototype.getContent = function (submit, error) {
       }
       else {
         content.library = iframeEditor.ContentType.getNameVersionString(upgradeLibrary);
-        content.params = result;
-        submit(content);
+        finalize(result);
       }
     })
   }
   else {
     // All OK, store the data
-    content.params = JSON.stringify(content.params);
-    submit(content);
+    finalize(JSON.stringify(content.params));
   }
 };
 
