@@ -207,9 +207,9 @@ H5PEditor.language.core = {
   pasteContentNotSupported: 'Obsah schránky H5P není v tomto kontextu podporován',
   pasteContentRestricted: 'Obsah schránky byl na tomto webu omezen',
   pasteTooOld:
-    'Obsah ve schránce H5P je nižší verze (: clip), než co je v tomto kontextu podporováno (:local), pokud je to možné, zkuste aktualizovat obsah, který chcete vložit, zkopírujte znovu a zkuste jej vložit sem.',
+    'Obsah ve schránce H5P je nižší verze (:clip), než co je v tomto kontextu podporováno (:local), pokud je to možné, zkuste aktualizovat obsah, který chcete vložit, zkopírujte znovu a zkuste jej vložit sem.',
   pasteTooNew:
-    'Obsah ve schránce H5P má vyšší verzi (: clip), než je v tomto kontextu podporováno (:local), pokud je to možné, zkuste nejprve aktualizovat tento obsah a potom zkuste vložit obsah sem znovu.',
+    'Obsah ve schránce H5P má vyšší verzi (:clip), než je v tomto kontextu podporováno (:local), pokud je to možné, zkuste nejprve aktualizovat tento obsah a potom zkuste vložit obsah sem znovu.',
   ok: 'OK',
   avTablistLabel: 'Vložit pomocí',
   tabTitleBasicFileUpload: 'Nahrát souboru',

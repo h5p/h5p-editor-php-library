@@ -83,7 +83,7 @@ H5PEditor.language.core = {
   uploadFileButtonLabel: 'Kargatu fitxategi bat',
   uploadFileButtonChangeLabel: 'Aldatu fitxategia',
   uploadingThrobber: 'Oraintxe ari da kargatzen...',
-  uploadSuccess: ':titulua ongi kargatu da!',
+  uploadSuccess: ':title ongi kargatu da!',
   unableToInterpretError: 'Ezin da erantzuna interpretatu.',
   unableToInterpretSolution: 'Aztertu zure akatsen erregistroa.',
   h5pFileWrongExtensionTitle: 'Hautatu duzun fitxategia ezin da kargatu',

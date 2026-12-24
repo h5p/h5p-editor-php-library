@@ -134,7 +134,7 @@ H5PEditor.language.core = {
   errorCommunicatingHubContent: '에러가 발생함. 다시 시도하십시오.',
   warningNoContentTypesInstalled: '설치된 콘텐츠 유형이 없습니다.',
   warningChangeBrowsingToSeeResults: '설치할 수 있는 모든 콘텐츠 유형 목록을 보려면 <em>All</em>(모두)을 클릭하십시오.',
-  warningUpdateAvailableTitle: '새로운 버전의 :content 유형을 사용할 수 있음',
+  warningUpdateAvailableTitle: '새로운 버전의 :contentType 유형을 사용할 수 있음',
   warningUpdateAvailableBody: '더 나은 경험을 위해 최신 버전으로 업데이트',
   licenseDescription:
     '이 라이선스의 일부 기능은 다음과 같다. 원래 라이센스 텍스트를 읽으려면 위의 정보 아이콘을 클릭하십시오.',
@@ -215,7 +215,7 @@ H5PEditor.language.core = {
   tabTitleBasicFileUpload: '파일업로드',
   tabTitleInputLinkURL: '링크/URL',
   openInNewTab: 'Open in a new tab',
-  errorTooHighVersion: '%Supported 혹은 이전 버전이 지원됨에도 매개 변수가 %used를 포함함.',
+  errorTooHighVersion: '%supported 혹은 이전 버전이 지원됨에도 매개 변수가 %used를 포함함.',
   errorNotSupported: '매개변수는 지원되지 않는 %used를 포함한다.',
   errorParamsBroken: '매개변수 오류',
   libraryMissing: '필요한 라이브러리 %lib 누락',

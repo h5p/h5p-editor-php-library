@@ -201,7 +201,7 @@ H5PEditor.language.core = {
   pasteTooOld:
     'H5P剪贴板中的内容（:clip）的版本低于当前环境（:local）中支持的版本，如果可能，请尝试升级要粘贴的内容，然后再次复制并尝试将其粘贴到此处。',
   pasteTooNew:
-    'H5P剪贴板中的内容（：clip）的版本高于当前环境（：local）中支持的版本，如果可能，请尝试先升级此内容，然后再尝试将其粘贴到此处。',
+    'H5P剪贴板中的内容（:clip）的版本高于当前环境（:local）中支持的版本，如果可能，请尝试先升级此内容，然后再尝试将其粘贴到此处。',
   ok: '我知道了',
   avTablistLabel: '插入使用',
   tabTitleBasicFileUpload: '上传文件',
