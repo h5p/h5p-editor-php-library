@@ -64,6 +64,8 @@ H5PEditor.language.core = {
   numberField: 'numérique',
   orderItemUp: "Monter l'élément",
   orderItemDown: "Descendre l'élément",
+  expandAllContent: 'Dérouler tout le contenu',
+  collapseAllContent: 'Enrouler tout le contenu',
   removeItem: "Supprimer l'élément",
   hubPanelLabel: "Sélectionner le type d'activité",
   importantInstructions: 'Instructions importantes',
